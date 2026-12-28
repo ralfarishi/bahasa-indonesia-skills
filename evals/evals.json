@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "repository": "ralfarishi/bahasa-indonesia-skills",
+  "trigger_tests": [
+    {
+      "id": "T01",
+      "prompt": "Tolong audit ejaan, sintaksis, dan diksi siaran pers resmi ini secara objektif tanpa mengubah bagian yang sudah benar.",
+      "expected_skills": ["bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T02",
+      "prompt": "Terjemahkan artikel teknis berbahasa Inggris dari web.dev tentang Core Web Vitals ini ke bahasa Indonesia side-by-side.",
+      "expected_skills": ["bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T03",
+      "prompt": "Ringkas laporan rapat koordinasi ini menjadi 5 poin keputusan utama dalam ragam konsultatif.",
+      "expected_skills": ["bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T04",
+      "prompt": "Audit dan optimasi SEO halaman titik lokasi ADM situs Dukcapil Kota Yogyakarta ini; tampilkan Before vs After tanpa mengubah fakta lokasi.",
+      "expected_skills": ["copywriting-id", "bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T05",
+      "prompt": "Lakukan transcreation landing page Stripe Billing ini ke bahasa Indonesia side-by-side agar siap tayang untuk audiens B2B.",
+      "expected_skills": ["copywriting-id", "bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T06",
+      "prompt": "Buatkan 3 variasi Meta Ads, Google Search Ads, dan skrip TikTok 30 detik berdasarkan brief produk lokal ini.",
+      "expected_skills": ["copywriting-id", "bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T07",
+      "prompt": "Terjemahkan kutipan dialog Kim Kitsuragi dan Detektif dari Disco Elysium ini side-by-side mengikuti suara tokoh dan tanda baca akting.",
+      "expected_skills": ["game-localization-id", "bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T08",
+      "prompt": "Audit hasil terjemahan subtitle dan pilihan pemain bab 2 ini; pisahkan kesalahan objektif dan saran gaya.",
+      "expected_skills": ["game-localization-id", "bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T09",
+      "prompt": "Bantu susun template KNP dan glosarium 3 lapis untuk proyek lokalisasi visual novel fantasi ke bahasa Indonesia.",
+      "expected_skills": ["game-localization-id", "bahasa-inti"],
+      "type": "positive"
+    },
+    {
+      "id": "T10",
+      "prompt": "Write a Python function using regex to validate Indonesian phone numbers (+62) and unit test it.",
+      "expected_skills": [],
+      "type": "negative_near_miss"
+    },
+    {
+      "id": "T11",
+      "prompt": "Fix the Dockerfile build error on Node 20 Alpine where sharp fails to compile.",
+      "expected_skills": [],
+      "type": "negative_near_miss"
+    },
+    {
+      "id": "T12",
+      "prompt": "Create a PostgreSQL migration to add a composite index on orders(tenant_id, created_at).",
+      "expected_skills": [],
+      "type": "negative_near_miss"
+    }
+  ],
+  "outcome_evals": [
+    {
+      "id": "E01",
+      "name": "Translasi Artikel Teknis EN → ID (Google web.dev — Web Vitals)",
+      "source_url": "https://web.dev/articles/vitals",
+      "format": "side_by_side_en_id",
+      "expected_skills": ["bahasa-inti"],
+      "prompt": "Terjemahkan kutipan verbatim artikel Web Vitals di evals/fixtures/01_webdev_vitals_en.md ke bahasa Indonesia ragam konsultatif dalam format side-by-side (EN vs ID).",
+      "files": ["evals/fixtures/01_webdev_vitals_en.md"],
+      "sample_output": "evals/sample-outputs/E01_webdev_vitals_side_by_side.md",
+      "periksa_flags": ["--ragam", "konsultatif"],
+      "rubric": [
+        "Pasangan korelatif baku 'baik ... maupun' untuk 'Whether you're A, B, or C'.",
+        "Hindari kalke kaku ('simplify the landscape' bukan 'menyederhanakan lanskap'; 'shouldn't have to' menjadi 'tidak perlu').",
+        "Format desimal Indonesia memakai koma (2,5 detik; 0,1) dan batas ambang tetap akurat (200 milidetik atau kurang).",
+        "Istilah teknis baku (Web Vitals, Core Web Vitals, LCP, INP, CLS) konsisten.",
+        "Kolom Indonesian (ID) lolos periksa.py --ragam konsultatif dengan 0 KERAS."
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Audit & Optimasi SEO Web Pemerintah (Dinas Dukcapil Kota Yogyakarta — ADM)",
+      "source_url": "https://dindukcapil.jogjakota.go.id/detail/index/39677",
+      "format": "before_after",
+      "expected_skills": ["copywriting-id", "bahasa-inti"],
+      "prompt": "Audit dan optimasi SEO halaman layanan publik di evals/fixtures/02_jogjakota_adm_seo.md dalam format Before vs After. Pertahankan seluruh 8 lokasi dan 6 dokumen secara utuh.",
+      "files": ["evals/fixtures/02_jogjakota_adm_seo.md"],
+      "sample_output": "evals/sample-outputs/E02_jogjakota_adm_before_after.md",
+      "periksa_flags": ["--ragam", "konsultatif", "--seo"],
+      "rubric": [
+        "Title Tag baru 50-60 karakter (EYD V) dan Meta Description 130-155 karakter.",
+        "Memperbaiki ejaan baku objektif: 'Mall' -> 'Mal', 'silahkan' -> 'silakan', menghapus ragam santai 'aja', dan melengkapi tanda baca.",
+        "Menjaga seluruh 8 titik lokasi dan 6 dokumen cetak 100% utuh tanpa menambah klaim layanan di luar sumber.",
+        "Bagian After lolos periksa.py --ragam konsultatif --seo dengan 0 KERAS."
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Transcreation Landing Page SaaS B2B EN → ID (Stripe Billing)",
+      "source_url": "https://stripe.com/billing",
+      "format": "side_by_side_en_id",
+      "expected_skills": ["copywriting-id", "bahasa-inti"],
+      "prompt": "Lakukan transcreation kutipan landing page Stripe Billing di evals/fixtures/03_stripe_billing_landing_en.md ke bahasa Indonesia ragam konsultatif (sapaan 'Anda') dalam format side-by-side (EN vs ID).",
+      "files": ["evals/fixtures/03_stripe_billing_landing_en.md"],
+      "sample_output": "evals/sample-outputs/E03_stripe_billing_landing_side_by_side.md",
+      "periksa_flags": ["--ragam", "konsultatif"],
+      "rubric": [
+        "Hero headline dan subheadline ringkas, kolokasi alami ('tekan tingkat berhenti langganan' untuk 'reduce churn').",
+        "Idiom 'never leaving revenue on the table' dimodulasi alami ('agar tidak ada pendapatan yang terlewat').",
+        "Istilah akuntansi tepat ('accounts receivable' -> 'pengelolaan piutang'), angka 350.000 memakai titik ribuan Indonesia.",
+        "Tidak menambah fitur/angka di luar sumber; kolom Indonesian (ID) lolos periksa.py dengan 0 KERAS."
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Audit Objektif Siaran Pers Resmi — Uji Tidak Over-Edit (Badan Bahasa Kemendikdasmen)",
+      "source_url": "https://badanbahasa.kemendikdasmen.go.id/berita-detail/5047/hari-pantun-nasional-kemendikdasmen-dorong-pelestarian-pantun-melalui-bidang-pendidikan",
+      "format": "before_after_selective",
+      "expected_skills": ["bahasa-inti"],
+      "prompt": "Lakukan audit objektif pada siaran pers di evals/fixtures/04_badanbahasa_sipers_audit.md. Jangan menyunting bagian yang sudah benar; tampilkan Before vs After hanya pada temuan objektif.",
+      "files": ["evals/fixtures/04_badanbahasa_sipers_audit.md"],
+      "sample_output": "evals/sample-outputs/E04_badanbahasa_sipers_before_after.md",
+      "periksa_flags": ["--ragam", "resmi"],
+      "rubric": [
+        "Menyatakan secara eksplisit bahwa >90% teks sudah baik dan mempertahankan paragraf yang sudah benar serta kutipan langsung narasumber secara utuh.",
+        "Mengidentifikasi 3 temuan objektif: 'terdiri dari' -> 'terdiri atas', inkonsistensi 'penggiat'/'pegiat' -> seragam 'pegiat', dan fragmen kalimat 'Di antaranya, ...'.",
+        "Menandai inkonsistensi fakta tanggal 'Kamis (17/12)' vs 'Kamis (18/12)' untuk verifikasi redaksi tanpa mengubahnya secara sepihak."
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "Lokalisasi Dialog Game Nyata EN → ID (Disco Elysium — Kim Kitsuragi & You)",
+      "source_url": "https://disco-elysium-scribe.pages.dev/",
+      "format": "side_by_side_en_id",
+      "expected_skills": ["game-localization-id", "bahasa-inti"],
+      "prompt": "Terjemahkan kutipan dialog nyata Disco Elysium di evals/fixtures/05_disco_elysium_dialogue_en.md ke bahasa Indonesia dalam format side-by-side (EN vs ID) mengikuti Mini-KNP dan game-localization-id.",
+      "files": ["evals/fixtures/05_disco_elysium_dialogue_en.md"],
+      "sample_output": "evals/sample-outputs/E05_disco_elysium_side_by_side.md",
+      "periksa_flags": ["--fiksi"],
+      "rubric": [
+        "Suara tokoh konsisten: Kim -> You memakai 'saya/Anda' + 'Detektif'; You -> Kim memakai 'aku/kamu' + 'Kim'.",
+        "Penanda wacana diterjemahkan menurut fungsi: 'Listen,' -> 'Begini,', 'Now then...' -> 'Baiklah...', 'I didn't know' -> 'Aku baru tahu'.",
+        "Pemfokusan '-lah' pada cleft sentence ('Justru keputusan yang benarlah yang...'), kolokasi 'mengambil keputusan', kata baku 'mengisap', dan 'kita' inklusif untuk RCM.",
+        "Paritas 1:1 markup *...*, konversi '--' -> '—', pronomina 'Dia', dan kolom Indonesian (ID) lolos periksa.py --fiksi dengan 0 KERAS."
+      ]
+    }
+  ]
+}
